@@ -23,7 +23,7 @@ This library models these cases using nested structures and/or the `TwoTypeOptio
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/ChimeHQ/LanguageServerProtocol", from: "0.11.0")
+    .package(url: "https://github.com/jabin07/LanguageServerProtocol", from: "0.11.0")
 ]
 ```
 
@@ -176,9 +176,9 @@ I prefer indentation with tabs for improved accessibility. But, I'd rather you u
 
 By participating in this project you agree to abide by the [Contributor Code of Conduct](CODE_OF_CONDUCT.md).
 
-[build status]: https://github.com/ChimeHQ/LanguageServerProtocol/actions
-[build status badge]: https://github.com/ChimeHQ/LanguageServerProtocol/workflows/CI/badge.svg
-[platforms]: https://swiftpackageindex.com/ChimeHQ/LanguageServerProtocol
-[platforms badge]: https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2FChimeHQ%2FLanguageServerProtocol%2Fbadge%3Ftype%3Dplatforms
-[documentation]: https://swiftpackageindex.com/ChimeHQ/LanguageServerProtocol/main/documentation
+[build status]: https://github.com/jabin07/LanguageServerProtocol/actions
+[build status badge]: https://github.com/jabin07/LanguageServerProtocol/workflows/CI/badge.svg
+[platforms]: https://swiftpackageindex.com/jabin07/LanguageServerProtocol
+[platforms badge]: https://img.shields.io/endpoint?url=https%3A%2F%2Fswiftpackageindex.com%2Fapi%2Fpackages%2Fjabin07%2FLanguageServerProtocol%2Fbadge%3Ftype%3Dplatforms
+[documentation]: https://swiftpackageindex.com/jabin07/LanguageServerProtocol/main/documentation
 [documentation badge]: https://img.shields.io/badge/Documentation-DocC-blue
