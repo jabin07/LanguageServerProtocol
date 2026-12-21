@@ -16,7 +16,9 @@ extension DataChannel {
 			let byteStream = AsyncByteSequence(base: dataSequence)
 			let framedData = AsyncMessageFramingSequence(base: byteStream)
 
-			for try await data in framedData {
+			// DataChannel has a nonthrowing stream, so a framing error ends the read side.
+			var iterator = framedData.makeAsyncIterator()
+			while let data = try? await iterator.next() {
 				continuation.yield(data)
 			}
 
