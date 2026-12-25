@@ -1,3 +1,4 @@
+import JSONRPC
 import XCTest
 @testable import LanguageServerProtocol
 
@@ -41,6 +42,28 @@ struct AsyncDataSequence : AsyncSequence {
 }
 
 final class AsyncMessageFramingSequenceTests: XCTestCase {
+	func testFramedChannelFinishesAfterInvalidContentLength() async {
+		let content = Data("{}".utf8)
+		let input = DataChannel.DataSequence { continuation in
+			continuation.yield(MessageFraming.frame(content) + Data("Content-Length: invalid\r\n\r\n".utf8))
+			continuation.finish()
+		}
+		let channel = DataChannel(writeHandler: { _ in }, dataSequence: input).withMessageFraming()
+		let finished = expectation(description: "The framed channel finishes after a read error")
+		let reader = Task {
+			var iterator = channel.dataSequence.makeAsyncIterator()
+			let message = await iterator.next()
+			XCTAssertEqual(message, content)
+			let end = await iterator.next()
+			XCTAssertNil(end)
+			finished.fulfill()
+		}
+
+		await fulfillment(of: [finished], timeout: 2)
+		reader.cancel()
+		await reader.value
+	}
+
 	func testBasicMessageDecode() async throws {
 		let content = "{\"jsonrpc\":\"2.0\",\"params\":\"Something\"}"
 		let message = "Content-Length: \(content.utf8.count)\r\n\r\n\(content)"
